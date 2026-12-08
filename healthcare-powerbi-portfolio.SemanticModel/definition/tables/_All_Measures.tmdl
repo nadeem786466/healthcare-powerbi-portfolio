@@ -1,0 +1,92 @@
+table _All_Measures
+	lineageTag: a5f25d27-f9a6-4dc2-9fb9-a7852225e238
+
+	measure 'Total Visits' = COUNTROWS(Fact_Encounters)
+		formatString: #,##0
+		displayFolder: 01 Hospital Visits
+		lineageTag: fc018dfb-a833-4494-9d8b-c3491e58eb3f
+
+	measure 'Overnight Bed Stays' = CALCULATE(COUNTROWS(Fact_Encounters), Fact_Encounters[Is_Inpatient] = 1)
+		formatString: #,##0
+		displayFolder: 02 Patients Coming Back
+		lineageTag: 5699b651-06ec-48bc-b7d2-911aaddbb420
+
+	measure 'ER Visits' = CALCULATE(COUNTROWS(Fact_Encounters), Fact_Encounters[Is_Emergency] = 1)
+		formatString: #,##0
+		displayFolder: 01 Hospital Visits
+		lineageTag: 387b9f18-a32f-4ce3-a065-4c209f07bc88
+
+	measure 'Median Bed Stay' = CALCULATE(MEDIAN(Fact_Encounters[Length_Of_Stay_Days]), Fact_Encounters[Is_Inpatient] = 1)
+		formatString: 0.0 "Day"
+		displayFolder: 01 Hospital Visits
+		lineageTag: 44e93044-98cc-48ba-8f37-53c1ff0c0a7a
+
+	measure 'Total Returns' = CALCULATE(COUNTROWS(Fact_Encounters), Fact_Encounters[Is_Readmission_30D] = 1)
+		formatString: #,##0
+		displayFolder: 02 Patients Coming Back
+		lineageTag: bded3f22-a4fe-41c2-b1c3-5942ca982064
+
+	measure '30-Day Return %' = IF([Valid Bed Stays] > 0, DIVIDE([Total Returns], [Valid Bed Stays], 0))
+		formatString: 0.0%
+		displayFolder: 02 Patients Coming Back
+		lineageTag: ace74118-14df-44f9-aeda-f0ef7996a4c0
+
+	measure 'Avg Days to Return' = CALCULATE(AVERAGE(Fact_Encounters[Days_To_Readmission]), Fact_Encounters[Is_Readmission_30D] = 1)
+		formatString: 0.0 "Days"
+		displayFolder: 02 Patients Coming Back
+		lineageTag: 4228372f-4b1f-449c-a7cb-d260fcc707ef
+
+	measure 'Total Billed' = SUM(Fact_Encounters[Billed_Amount])
+		formatString: $#,##0
+		displayFolder: 03 Bills & Payments
+		lineageTag: d1a6d97e-4275-4fe8-b85a-9cf72520f11c
+
+	measure 'Money Paid' = SUM(Fact_Encounters[Cash_Collected])
+		formatString: $#,##0
+		displayFolder: 03 Bills & Payments
+		lineageTag: de2e4789-c910-4480-8e5b-df0b92728ba6
+
+	measure 'Money Unpaid' = [Total Billed] - [Money Paid]
+		formatString: $#,##0
+		displayFolder: 03 Bills & Payments
+		lineageTag: abebe865-facb-4828-bc48-f7479c86d398
+
+	measure 'Total Billed ($K)' = DIVIDE([Total Billed], 1000)
+		formatString: $#,##0"K"
+		displayFolder: 03 Bills & Payments
+		lineageTag: 3d2a7e11-4b5c-4d89-8f01-2a3b4c5d6e71
+
+	measure 'Money Paid ($K)' = DIVIDE([Money Paid], 1000)
+		formatString: $#,##0"K"
+		displayFolder: 03 Bills & Payments
+		lineageTag: 4e3b8f22-5c6d-4e9a-9f12-3b4c5d6e7f82
+
+	measure 'Money Unpaid ($K)' = DIVIDE([Money Unpaid], 1000)
+		formatString: $#,##0"K"
+		displayFolder: 03 Bills & Payments
+		lineageTag: 5f4c9a33-6d7e-4f0b-af23-4c5d6e7f8a93
+
+	measure 'Paid %' = IF([Total Billed] > 0, DIVIDE([Money Paid], [Total Billed], 0))
+		formatString: 0.0%
+		displayFolder: 03 Bills & Payments
+		lineageTag: 24675ff2-d863-4c69-b0d5-5188f0a4e02c
+
+	measure 'Valid Bed Stays' = CALCULATE(COUNTROWS(Fact_Encounters), Fact_Encounters[Is_Inpatient] = 1, Fact_Encounters[Is_Overlap] = 0)
+		formatString: #,##0
+		displayFolder: 02 Patients Coming Back
+		lineageTag: 7a9c4b12-3f8d-4a56-9b21-8c7d6e5f4a11
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: 1dbdf7d9-a9a8-4948-b69b-c5f2418fd6f8
+		sourceColumn: Dummy
+
+	partition _All_Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Dummy = _t])
+				in
+				    Source
+

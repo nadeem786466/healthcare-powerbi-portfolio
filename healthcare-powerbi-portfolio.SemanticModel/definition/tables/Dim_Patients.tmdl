@@ -1,0 +1,109 @@
+table Dim_Patients
+	lineageTag: 2d80f531-88e2-46d3-80c2-c8693fe54033
+
+	column Patient_ID
+		dataType: string
+		lineageTag: 5863dd68-90e2-4e6d-a630-94e4903aa07f
+		summarizeBy: none
+		sourceColumn: Patient_ID
+
+	column First_Name
+		dataType: string
+		lineageTag: 6109edd1-f626-4873-b793-a87f6bcb211a
+		summarizeBy: none
+		sourceColumn: First_Name
+
+	column Last_Name
+		dataType: string
+		lineageTag: 28260011-36e5-4bba-8673-2b5d6395f344
+		summarizeBy: none
+		sourceColumn: Last_Name
+
+	column Gender
+		dataType: string
+		lineageTag: 5482f153-cc51-4b7a-a469-7d41297429ae
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column Birth_Date
+		dataType: dateTime
+		lineageTag: b257c394-4b8a-4b88-a452-42521dbcf9cb
+		summarizeBy: none
+		sourceColumn: Birth_Date
+
+	column Race
+		dataType: string
+		lineageTag: 24c87f44-b978-42de-8269-ac8412a92f57
+		summarizeBy: none
+		sourceColumn: Race
+
+	column Ethnicity
+		dataType: string
+		lineageTag: 110ea721-a5ae-4858-8007-d5032c46c1ee
+		summarizeBy: none
+		sourceColumn: Ethnicity
+
+	column City
+		dataType: string
+		lineageTag: c24c6ba0-e0de-4729-afa7-18aabc1ace0b
+		summarizeBy: none
+		sourceColumn: City
+
+	column County
+		dataType: string
+		lineageTag: b8b31ba0-14a7-4c77-a355-f7a4a5ef2b0d
+		summarizeBy: none
+		sourceColumn: County
+
+	column State
+		dataType: string
+		lineageTag: 950c4738-f5f2-4f05-bded-ae9d36799760
+		summarizeBy: none
+		sourceColumn: State
+
+	column Full_Name
+		dataType: string
+		lineageTag: 106deae7-cdc2-48e4-8daa-c520ddf30062
+		summarizeBy: none
+		sourceColumn: Full_Name
+
+	column Age
+		dataType: int64
+		lineageTag: 9939ee2c-0642-4508-b6e3-12501004f04b
+		summarizeBy: none
+		sourceColumn: Age
+
+	column Age_Group
+		dataType: string
+		lineageTag: c11e4e35-79c4-4e95-9705-eea984174459
+		summarizeBy: none
+		sourceColumn: Age_Group
+
+	column Lifetime_Visits
+		dataType: int64
+		lineageTag: fb42192f-0365-463a-9846-8d5fea225172
+		summarizeBy: none
+		sourceColumn: Lifetime_Visits
+
+	column Lifetime_Billed
+		dataType: double
+		lineageTag: f0b77f4f-73b4-47d1-b46e-51e0d59d91f0
+		summarizeBy: none
+		sourceColumn: Lifetime_Billed
+
+	column Lifetime_Paid
+		dataType: double
+		lineageTag: e8d1dac0-f03b-4f4a-9404-60d6b038a8b7
+		summarizeBy: none
+		sourceColumn: Lifetime_Paid
+
+	partition Dim_Patients = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\\Users\\admin\\Desktop\\DATA ANALYSIS PROJECTS\\power bi projects\\healthcare-powerbi-portfolio\\data\\Dim_Patients.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Patient_ID", type text}, {"First_Name", type text}, {"Last_Name", type text}, {"Gender", type text}, {"Birth_Date", type datetime}, {"Race", type text}, {"Ethnicity", type text}, {"City", type text}, {"County", type text}, {"State", type text}, {"Full_Name", type text}, {"Age", Int64.Type}, {"Age_Group", type text}, {"Lifetime_Visits", Int64.Type}, {"Lifetime_Billed", type number}, {"Lifetime_Paid", type number}})
+				in
+				    #"Changed Type"
+

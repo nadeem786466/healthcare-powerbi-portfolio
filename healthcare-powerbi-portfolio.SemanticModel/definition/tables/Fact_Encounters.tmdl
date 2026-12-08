@@ -1,0 +1,165 @@
+table Fact_Encounters
+	lineageTag: dc64d9c4-54b0-4792-90c6-6141ccaa2006
+
+	column Encounter_ID
+		dataType: string
+		lineageTag: 5c74b1e0-9379-41b8-86f0-b7ce67c7ad86
+		summarizeBy: none
+		sourceColumn: Encounter_ID
+
+	column Patient_ID
+		dataType: string
+		lineageTag: e83271ea-bdf6-4a80-931c-b794a75b45cf
+		summarizeBy: none
+		sourceColumn: Patient_ID
+
+	column Payer_ID
+		dataType: string
+		lineageTag: e2a16d92-06bb-4ea5-9b18-4022cb72cb44
+		summarizeBy: none
+		sourceColumn: Payer_ID
+
+	column Date_Key
+		dataType: dateTime
+		lineageTag: e0d9d055-bcf5-49de-bb6e-1f888bb9fd03
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+	column Start_Time
+		dataType: string
+		lineageTag: a7359f76-7988-4bf3-87a1-2e5c3282dcb8
+		summarizeBy: none
+		sourceColumn: Start_Time
+
+	column Stop_Time
+		dataType: string
+		lineageTag: 32244b07-bff9-42b6-b1f2-1e9145d68c3a
+		summarizeBy: none
+		sourceColumn: Stop_Time
+
+	column Encounter_Class
+		dataType: string
+		lineageTag: 5c398a15-cd7e-47b9-9ea7-7ae1c7c52040
+		summarizeBy: none
+		sourceColumn: Encounter_Class
+
+	column Department_Name
+		dataType: string
+		lineageTag: b59883bf-9f02-45fc-9f4b-4025e6b91c28
+		summarizeBy: none
+		sourceColumn: Department_Name
+
+	column Arrival_Hour
+		dataType: int64
+		lineageTag: c6d91885-707d-4c6c-9246-2fcf1a7513c2
+		summarizeBy: none
+		sourceColumn: Arrival_Hour
+
+	column Length_Of_Stay_Hours
+		dataType: double
+		lineageTag: add10156-e9a1-4ca3-aa79-e2b4b66ef20f
+		summarizeBy: none
+		sourceColumn: Length_Of_Stay_Hours
+
+	column Length_Of_Stay_Days
+		dataType: double
+		lineageTag: 029097bb-5930-41f9-b10b-6023f308dc7e
+		summarizeBy: none
+		sourceColumn: Length_Of_Stay_Days
+
+	column Diagnosis_Code
+		dataType: double
+		lineageTag: 2fe964d5-8e0a-437f-87ff-d770cd7142ac
+		summarizeBy: none
+		sourceColumn: Diagnosis_Code
+
+	column Diagnosis_Description
+		dataType: string
+		lineageTag: 788a6ce2-5465-4a07-a00c-9693302ce548
+		summarizeBy: none
+		sourceColumn: Diagnosis_Description
+
+	column Clinical_Category
+		dataType: string
+		lineageTag: c98a9ff3-0dd7-4787-9aaf-408df909582c
+		summarizeBy: none
+		sourceColumn: Clinical_Category
+
+	column Billed_Amount
+		dataType: double
+		lineageTag: a2fbc8fc-3bc4-40c2-a280-6bcdaa31822a
+		summarizeBy: sum
+		sourceColumn: Billed_Amount
+
+	column Cash_Collected
+		dataType: double
+		lineageTag: 8315efb4-6b4c-469f-8f7b-78d529802cf9
+		summarizeBy: sum
+		sourceColumn: Cash_Collected
+
+	column Unpaid_Shortfall
+		dataType: double
+		lineageTag: f4188147-8522-46a0-aff5-a9b153e0962e
+		summarizeBy: sum
+		sourceColumn: Unpaid_Shortfall
+
+	column Collection_Rate
+		dataType: double
+		lineageTag: 9f0720d1-f56c-4831-98ae-61b3df9472c1
+		summarizeBy: none
+		sourceColumn: Collection_Rate
+
+	column Is_Inpatient
+		dataType: int64
+		lineageTag: 8d163e03-6b07-41ad-a6c0-3e6535a5d507
+		summarizeBy: none
+		sourceColumn: Is_Inpatient
+
+	column Is_Emergency
+		dataType: int64
+		lineageTag: 983e0620-8570-4aa9-bbed-34707d5ee381
+		summarizeBy: none
+		sourceColumn: Is_Emergency
+
+	column Is_Readmission_30D
+		dataType: int64
+		lineageTag: 340dbf70-75d5-4290-bbc3-9850bfc80ed8
+		summarizeBy: none
+		sourceColumn: Is_Readmission_30D
+
+	column Days_To_Readmission
+		dataType: double
+		lineageTag: 0d69dea7-db95-4f3f-8d83-8c2684e6c328
+		summarizeBy: none
+		sourceColumn: Days_To_Readmission
+
+	column Is_Overlap
+		dataType: int64
+		lineageTag: 4e8b7a21-6c34-4c91-a210-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: Is_Overlap
+
+	partition Fact_Encounters = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\admin\Desktop\DATA ANALYSIS PROJECTS\power bi projects\healthcare-powerbi-portfolio\data\Fact_Encounters.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Encounter_ID", type text}, {"Patient_ID", type text}, {"Payer_ID", type text}, {"Date_Key", type datetime}, {"Start_Time", type text}, {"Stop_Time", type text}, {"Encounter_Class", type text}, {"Department_Name", type text}, {"Arrival_Hour", Int64.Type}, {"Length_Of_Stay_Hours", type number}, {"Diagnosis_Code", type number}, {"Diagnosis_Description", type text}, {"Clinical_Category", type text}, {"Billed_Amount", type number}, {"Cash_Collected", type number}, {"Is_Readmission_30D", Int64.Type}, {"Days_To_Readmission", type number}}),
+				    #"Fixed Outpatient Hours" = Table.AddColumn(#"Changed Type", "Clean_Hours", each if [Encounter_Class] = "outpatient" and [Length_Of_Stay_Hours] > 24 then 0.25 else [Length_Of_Stay_Hours], type number),
+				    #"Removed Raw Hours" = Table.RemoveColumns(#"Fixed Outpatient Hours",{"Length_Of_Stay_Hours"}),
+				    #"Renamed Clean Hours" = Table.RenameColumns(#"Removed Raw Hours",{{"Clean_Hours", "Length_Of_Stay_Hours"}}),
+				    #"Added Stay Days" = Table.AddColumn(#"Renamed Clean Hours", "Length_Of_Stay_Days", each Number.Round([Length_Of_Stay_Hours] / 24, 2), type number),
+				    #"Added Unpaid Amount" = Table.AddColumn(#"Added Stay Days", "Unpaid_Shortfall", each Number.Round([Billed_Amount] - [Cash_Collected], 2), type number),
+				    #"Added Paid Pct" = Table.AddColumn(#"Added Unpaid Amount", "Collection_Rate", each if [Billed_Amount] > 0 then Number.Round([Cash_Collected] / [Billed_Amount], 4) else 0, type number),
+				    #"Added Inpatient Flag" = Table.AddColumn(#"Added Paid Pct", "Is_Inpatient", each if [Encounter_Class] = "inpatient" then 1 else 0, Int64.Type),
+				    #"Added Emergency Flag" = Table.AddColumn(#"Added Inpatient Flag", "Is_Emergency", each if [Encounter_Class] = "emergency" then 1 else 0, Int64.Type),
+				    #"Added Overlap Flag" = Table.AddColumn(#"Added Emergency Flag", "Is_Overlap", each if [Is_Inpatient] = 1 and [Is_Readmission_30D] = 0 and [Days_To_Readmission] <> null and [Days_To_Readmission] <= 0 then 1 else 0, Int64.Type),
+				    #"Renamed Breast Cancer" = Table.ReplaceValue(#"Added Overlap Flag","Malignant neoplasm of breast (disorder)","Breast Cancer",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Heart Failure" = Table.ReplaceValue(#"Renamed Breast Cancer","Chronic congestive heart failure (disorder)","Heart Failure",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Lung Cancer" = Table.ReplaceValue(#"Renamed Heart Failure","Primary small cell malignant neoplasm of lung TNM stage 1 (disorder)","Lung Cancer (Stage 1)",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Emphysema" = Table.ReplaceValue(#"Renamed Lung Cancer","Pulmonary emphysema (disorder)","Emphysema",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Acute Bronchitis" = Table.ReplaceValue(#"Renamed Emphysema","Acute bronchitis (disorder)","Acute Bronchitis",Replacer.ReplaceValue,{"Diagnosis_Description"})
+				in
+				    #"Renamed Acute Bronchitis"
+

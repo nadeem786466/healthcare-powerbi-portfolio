@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.38506346828331,
+            "y": 300.17908544531554
+          },
+          "nodeIndex": "_All_Measures",
+          "nodeLineageTag": "a5f25d27-f9a6-4dc2-9fb9-a7852225e238",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.38506346828319,
+            "y": 61.60351586341892
+          },
+          "nodeIndex": "Dim_Conditions",
+          "nodeLineageTag": "d97367f6-addf-4ead-ad16-f0531ce4518d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 363.35653118462892
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "954f8bcd-4e75-4ed5-a523-eb62b67a78a0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 610.138533750046,
+            "y": 550.35817089063107
+          },
+          "nodeIndex": "Dim_Patients",
+          "nodeLineageTag": "2d80f531-88e2-46d3-80c2-c8693fe54033",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 123.99418427662738,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Payers",
+          "nodeLineageTag": "a143aad8-492d-4edd-81de-6ffaf79b9c4a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20265944936153,
+            "y": 200.18601037493005
+          },
+          "nodeIndex": "Fact_Encounters",
+          "nodeLineageTag": "dc64d9c4-54b0-4792-90c6-6141ccaa2006",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

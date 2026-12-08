@@ -1,0 +1,16 @@
+relationship Dim_Patients_to_Fact_Encounters
+	fromColumn: Fact_Encounters.Patient_ID
+	toColumn: Dim_Patients.Patient_ID
+
+relationship Dim_Payers_to_Fact_Encounters
+	fromColumn: Fact_Encounters.Payer_ID
+	toColumn: Dim_Payers.Payer_ID
+
+relationship Dim_Date_to_Fact_Encounters
+	fromColumn: Fact_Encounters.Date_Key
+	toColumn: Dim_Date.Date_Key
+
+relationship Dim_Conditions_to_Fact_Encounters
+	fromColumn: Fact_Encounters.Diagnosis_Code
+	toColumn: Dim_Conditions.Diagnosis_Code
+

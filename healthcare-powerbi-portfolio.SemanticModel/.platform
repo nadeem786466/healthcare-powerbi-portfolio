@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "healthcare-powerbi-portfolio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "116cbdf8-47a3-4c59-99fb-38eeea916e8a"
+  }
+}

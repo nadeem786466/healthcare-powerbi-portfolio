@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Fact_Encounters","Dim_Patients","Dim_Payers","Dim_Conditions","Dim_Date","_All_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Encounters
+ref table Dim_Patients
+ref table Dim_Payers
+ref table Dim_Conditions
+ref table Dim_Date
+ref table _All_Measures
+

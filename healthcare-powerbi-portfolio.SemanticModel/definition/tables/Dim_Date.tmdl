@@ -1,0 +1,97 @@
+table Dim_Date
+	lineageTag: 954f8bcd-4e75-4ed5-a523-eb62b67a78a0
+
+	column Date
+		dataType: dateTime
+		lineageTag: de825f46-030b-4b5c-8f62-974d6b439068
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Date_Key
+		dataType: dateTime
+		lineageTag: b8a72655-df21-4f21-8dce-de473fd332f5
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+	column Year
+		dataType: int64
+		lineageTag: fe272112-df3f-4e4a-9514-c00a1a39f1ec
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 7659ae5c-9ba3-4ec9-a532-7e8dbb0fc554
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Quarter_Year
+		dataType: string
+		lineageTag: 40882e56-f505-4a3f-b070-839b907389ae
+		summarizeBy: none
+		sourceColumn: Quarter_Year
+
+	column Month_Number
+		dataType: int64
+		lineageTag: 2ae3f0bc-dcfb-45c6-87a7-fc14d061135f
+		summarizeBy: none
+		sourceColumn: Month_Number
+
+	column Month_Name
+		dataType: string
+		lineageTag: cfe8952b-5a29-4791-bd51-a76fea34080a
+		summarizeBy: none
+		sourceColumn: Month_Name
+
+	column Month_Short
+		dataType: string
+		lineageTag: e7f495fa-ab1b-4f4a-a1e7-8d6f2b1ca53b
+		summarizeBy: none
+		sourceColumn: Month_Short
+
+	column Year_Month
+		dataType: string
+		lineageTag: bfc75566-aace-4ca2-a2ea-fcd8686f0c3c
+		summarizeBy: none
+		sourceColumn: Year_Month
+
+	column Day_Of_Month
+		dataType: int64
+		lineageTag: bca34365-2ffa-4729-b2a7-58d93d844c2f
+		summarizeBy: none
+		sourceColumn: Day_Of_Month
+
+	column Day_Of_Week
+		dataType: int64
+		lineageTag: da7b0c19-8676-43e5-b159-c2085f963c79
+		summarizeBy: none
+		sourceColumn: Day_Of_Week
+
+	column Day_Name
+		dataType: string
+		lineageTag: eb2a62ba-0ee7-4910-a739-5698d78d7b52
+		summarizeBy: none
+		sourceColumn: Day_Name
+
+	column Day_Short
+		dataType: string
+		lineageTag: e8623c63-173e-452f-b1ae-ada931b0bc2d
+		summarizeBy: none
+		sourceColumn: Day_Short
+
+	column Is_Weekend
+		dataType: string
+		lineageTag: 6ca0e733-b9be-4eec-a679-036cfd8246f5
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\\Users\\admin\\Desktop\\DATA ANALYSIS PROJECTS\\power bi projects\\healthcare-powerbi-portfolio\\data\\Dim_Date.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type datetime}, {"Date_Key", type datetime}, {"Year", Int64.Type}, {"Quarter", type text}, {"Quarter_Year", type text}, {"Month_Number", Int64.Type}, {"Month_Name", type text}, {"Month_Short", type text}, {"Year_Month", type text}, {"Day_Of_Month", Int64.Type}, {"Day_Of_Week", Int64.Type}, {"Day_Name", type text}, {"Day_Short", type text}, {"Is_Weekend", type text}})
+				in
+				    #"Changed Type"
+

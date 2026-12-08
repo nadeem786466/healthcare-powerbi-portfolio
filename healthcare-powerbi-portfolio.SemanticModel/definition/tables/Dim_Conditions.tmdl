@@ -1,0 +1,36 @@
+table Dim_Conditions
+	lineageTag: d97367f6-addf-4ead-ad16-f0531ce4518d
+
+	column Diagnosis_Code
+		dataType: double
+		lineageTag: 61d15f5d-86d1-4610-8872-2bec0450f405
+		summarizeBy: none
+		sourceColumn: Diagnosis_Code
+
+	column Diagnosis_Description
+		dataType: string
+		lineageTag: a8197486-9dd8-4560-8045-e2a34e0c78b5
+		summarizeBy: none
+		sourceColumn: Diagnosis_Description
+
+	column Clinical_Category
+		dataType: string
+		lineageTag: 58c92d0b-940e-48c1-a897-66537239b3fe
+		summarizeBy: none
+		sourceColumn: Clinical_Category
+
+	partition Dim_Conditions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\admin\Desktop\DATA ANALYSIS PROJECTS\power bi projects\healthcare-powerbi-portfolio\data\Dim_Conditions.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Diagnosis_Code", type number}, {"Diagnosis_Description", type text}, {"Clinical_Category", type text}}),
+				    #"Renamed Breast Cancer" = Table.ReplaceValue(#"Changed Type","Malignant neoplasm of breast (disorder)","Breast Cancer",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Heart Failure" = Table.ReplaceValue(#"Renamed Breast Cancer","Chronic congestive heart failure (disorder)","Heart Failure",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Lung Cancer" = Table.ReplaceValue(#"Renamed Heart Failure","Primary small cell malignant neoplasm of lung TNM stage 1 (disorder)","Lung Cancer (Stage 1)",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Emphysema" = Table.ReplaceValue(#"Renamed Lung Cancer","Pulmonary emphysema (disorder)","Emphysema",Replacer.ReplaceValue,{"Diagnosis_Description"}),
+				    #"Renamed Acute Bronchitis" = Table.ReplaceValue(#"Renamed Emphysema","Acute bronchitis (disorder)","Acute Bronchitis",Replacer.ReplaceValue,{"Diagnosis_Description"})
+				in
+				    #"Renamed Acute Bronchitis"
+

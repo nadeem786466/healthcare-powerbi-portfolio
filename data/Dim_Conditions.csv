@@ -1,0 +1,81 @@
+Diagnosis_Code,Diagnosis_Description,Clinical_Category
+10509002.0,Acute bronchitis (disorder),Breathing
+36971009.0,Sinusitis,Other / No Reason
+444814009.0,Viral Sinusitis,Other / No Reason
+195662009.0,Viral Sore Throat,Other / No Reason
+43878008.0,Strep Throat,Other / No Reason
+75498004.0,Bacterial Sinusitis,Other / No Reason
+65363002.0,Ear Infection,Other / No Reason
+38822007.0,Bladder Infection,Other / No Reason
+65966004.0,Forearm Fracture,Surgery
+196416002.0,Impacted Molars,Other / No Reason
+72892002.0,Normal Pregnancy,Other / No Reason
+271737000.0,Anemia,Other / No Reason
+156073000.0,Pregnancy Complication (Fetal),Other / No Reason
+301011002.0,E. coli UTI,Infections
+254837009.0,Malignant neoplasm of breast (disorder),Cancer Care
+239873007.0,Knee Osteoarthritis,Other / No Reason
+232353008.0,Seasonal & Year-Round Allergies,Other / No Reason
+58150001.0,Collarbone Fracture,Surgery
+233678006.0,Childhood Asthma,Breathing
+195967001.0,Asthma,Breathing
+62106007.0,Mild Concussion,Other / No Reason
+55822004.0,High Cholesterol,Other / No Reason
+239872002.0,Hip Osteoarthritis,Other / No Reason
+35999006.0,Early Pregnancy Loss,Other / No Reason
+79586000.0,Ectopic Pregnancy,Other / No Reason
+24079001.0,Eczema,Other / No Reason
+367498001.0,Seasonal Allergies,Other / No Reason
+16114001.0,Ankle Fracture,Surgery
+403191005.0,Second-Degree Burn,Other / No Reason
+263102004.0,Wrist Fracture,Surgery
+33737001.0,Rib Fracture,Surgery
+82423001.0,Chronic Pain,Long-Term Pain
+124171000119105.0,Chronic Migraine,Long-Term Pain
+55680006.0,Drug Overdose,Other / No Reason
+83664006.0,Hypothyroidism,Other / No Reason
+128613002.0,Seizure Disorder,Other / No Reason
+446096008.0,Year-Round Allergies,Other / No Reason
+201834006.0,Hand Osteoarthritis,Other / No Reason
+126906006.0,Prostate Tumor,Cancer Care
+307731004.0,Shoulder Tendon Injury,Other / No Reason
+74400008.0,Appendicitis,Surgery
+36923009.0,Depression (Single Episode),Other / No Reason
+30832001.0,Knee Tendon Tear,Other / No Reason
+62564004.0,Concussion (Blackout),Other / No Reason
+192127007.0,Childhood ADHD,Other / No Reason
+444448004.0,Knee Ligament Injury,Other / No Reason
+40275004.0,Skin Allergy (Dermatitis),Other / No Reason
+230265002.0,Early-Onset Alzheimer's,Other / No Reason
+45595009.0,Gallbladder Removal,Other / No Reason
+6072007.0,Rectal Bleeding,Other / No Reason
+363406005.0,Colon Tumor,Other / No Reason
+403190006.0,First-Degree Burn,Other / No Reason
+162573006.0,Suspected Lung Cancer,Cancer Care
+254637007.0,Lung Cancer (NSCLC),Cancer Care
+424132000.0,Lung Cancer (NSCLC Stage 1),Cancer Care
+88805009.0,Chronic congestive heart failure (disorder),Heart Problems
+267253006.0,Fetal Chromosomal Condition,Other / No Reason
+15724005.0,Spine Fracture,Surgery
+90560007.0,Gout,Other / No Reason
+26929004.0,Alzheimer's Disease,Other / No Reason
+233604007.0,Pneumonia,Breathing
+68496003.0,Colon Polyp,Other / No Reason
+110030002.0,Brain Concussion,Other / No Reason
+359817006.0,Hip Fracture,Surgery
+87433001.0,Pulmonary emphysema (disorder),Other / No Reason
+47505003.0,PTSD,Other / No Reason
+69896004.0,Rheumatoid Arthritis,Other / No Reason
+109838007.0,Colon Cancer (Overlapping),Cancer Care
+370143000.0,Major Depression,Other / No Reason
+37849005.0,Uterine Condition,Other / No Reason
+94260004.0,Colon Cancer (Secondary),Cancer Care
+65275009.0,Gallbladder Inflammation,Surgery
+262574004.0,Gunshot Wound,Other / No Reason
+444470001.0,ACL Knee Injury,Other / No Reason
+45816000.0,Kidney Infection,Other / No Reason
+95417003.0,Fibromyalgia,Other / No Reason
+93761005.0,Colon Cancer (Primary),Cancer Care
+609496007.0,Pregnancy Complication,Other / No Reason
+254632001.0,Lung Cancer (Small Cell),Cancer Care
+67811000119102.0,Primary small cell malignant neoplasm of lung TNM stage 1 (disorder),Cancer Care
